@@ -1,12 +1,13 @@
 version: '3.1'
 services:
-  db:
+  db2:
     image: mysql:8.0
+    container_name: "mysql_db"
     command: --default-authentication-plugin=mysql_native_password
     restart: always
     environment:
       MYSQL_ROOT_PASSWORD: example # password
-      MYSQL_DATABASE: testdb # database name
+      MYSQL_DATABASE: demo # database name
     ports:
       - 3307:3306
     # volumes:
@@ -14,6 +15,7 @@ services:
 
   # adminer:
   #   image: adminer
+  #   container_name: "adminer-2"
   #   restart: always
   #   ports:
   #     - 8080:8080
